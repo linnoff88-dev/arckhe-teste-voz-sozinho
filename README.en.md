@@ -1,6 +1,6 @@
 # A voice test that runs on its own
 
-[![A voice test that runs on its own](guia/assets/banner-en.jpg)](https://inematds.github.io/teste-voz-sozinho/guia/en/)
+[![A voice test that runs on its own](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-teste-voz-sozinho/guia/en/)
 
 [Português](README.md) · [English](README.en.md) · [Español](README.es.md)
 
@@ -8,14 +8,14 @@
 
 A test harness for voice bot developers who need to replay a conversation after each change. The kit reads the script aloud, sends the audio to the agent, transcribes the reply and checks what the agent said, which tools it called and what it stored in memory against the expected results. The report contains both sides of the conversation and the reason for each failure. Simulation mode uses Python and local files. Real audio mode uses an existing inemavox installation to generate speech and transcribe audio.
 
-**Three views** · [Roadmap in the guide](https://inematds.github.io/teste-voz-sozinho/guia/en/) · [Build playbook](PLAYBOOK.en.md) · Kit in this repository.
+**Three views** · [Roadmap in the guide](https://linnoff88-dev.github.io/arckhe-teste-voz-sozinho/guia/en/) · [Build playbook](PLAYBOOK.en.md) · Kit in this repository.
 
 ## The process from start to finish
 
 1. 🧠 Clone the repository and install PyYAML in a virtual environment.
 
    ```bash
-   git clone https://github.com/inematds/teste-voz-sozinho.git
+   git clone https://github.com/linnoff88-dev/arckhe-teste-voz-sozinho.git
    cd teste-voz-sozinho
    python3 -m venv .venv
    . .venv/bin/activate
@@ -33,7 +33,7 @@ A test harness for voice bot developers who need to replay a conversation after 
 
 3. 🧠 Edit a copy of [cenas/lembrete.yaml](cenas/lembrete.yaml). Keep IDs unique and use quoted strings for dates. The scenario’s reference date stays fixed so the results are repeatable. To check a different agent, use the records that agent actually produces to define the expected results.
 
-4. ⚙️ To use real audio, set up [inemavox](https://github.com/inematds/inemavox), the Chatterbox Python environment and the model files you have already downloaded. Check which interpreter in your environment has Chatterbox and Whisper installed. Real audio mode runs both processes locally. On the INEMA machine, add `--fila-gpu ~/projetos/wifi/scripts/fila-vaga` so each task waits its turn to use the GPU.
+4. ⚙️ To use real audio, set up [inemavox](https://github.com/linnoff88-dev/inemavox), the Chatterbox Python environment and the model files you have already downloaded. Check which interpreter in your environment has Chatterbox and Whisper installed. Real audio mode runs both processes locally. On the ARCKHÉ AI machine, add `--fila-gpu ~/projetos/wifi/scripts/fila-vaga` so each task waits its turn to use the GPU.
 
    ```bash
    python bancada.py teste cenas/lembrete.yaml --saida rodadas/real --real \

@@ -1,6 +1,6 @@
 # Teste de voz que roda sem você
 
-[![Teste de voz que roda sem você](guia/assets/banner.jpg)](https://inematds.github.io/teste-voz-sozinho/guia/)
+[![Teste de voz que roda sem você](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-teste-voz-sozinho/guia/)
 
 [Português](README.md) · [English](README.en.md) · [Español](README.es.md)
 
@@ -8,14 +8,14 @@
 
 Uma bancada para quem cria bots de voz e precisa repetir uma conversa depois de cada mudança. O kit fala o roteiro, passa o áudio ao agente, transcreve a resposta e compara a fala, as chamadas de ferramentas e a memória com resultados esperados. Você abre um relatório com as duas pontas do áudio e o motivo de cada falha. O modo simulado usa Python e arquivos locais. O modo real usa uma instalação existente do inemavox, que gera fala e transforma áudio em texto.
 
-**Três visões** · [Roadmap no guia](https://inematds.github.io/teste-voz-sozinho/guia/) · [Playbook de construção](PLAYBOOK.md) · Kit neste repositório.
+**Três visões** · [Roadmap no guia](https://linnoff88-dev.github.io/arckhe-teste-voz-sozinho/guia/) · [Playbook de construção](PLAYBOOK.md) · Kit neste repositório.
 
 ## O processo, do início ao fim
 
 1. 🧠 Clone o repositório e instale PyYAML em um ambiente virtual.
 
    ```bash
-   git clone https://github.com/inematds/teste-voz-sozinho.git
+   git clone https://github.com/linnoff88-dev/arckhe-teste-voz-sozinho.git
    cd teste-voz-sozinho
    python3 -m venv .venv
    . .venv/bin/activate
@@ -33,7 +33,7 @@ Uma bancada para quem cria bots de voz e precisa repetir uma conversa depois de 
 
 3. 🧠 Edite uma cópia de [cenas/lembrete.yaml](cenas/lembrete.yaml). Mantenha os IDs exclusivos e use datas como texto entre aspas. A data base da cena fica fixa para o resultado ser repetível. Para conferir outro agente, preencha o gabarito com o registro que esse agente produz de fato.
 
-4. ⚙️ Para usar áudio real, prepare o [inemavox](https://github.com/inematds/inemavox), o ambiente Python do Chatterbox e os arquivos dos modelos já baixados. Confira no seu ambiente qual interpretador inclui Chatterbox e Whisper. O modo real chama os dois processos localmente. Na máquina INEMA, acrescente a opção `--fila-gpu ~/projetos/wifi/scripts/fila-vaga` para respeitar a vez de cada tarefa da placa gráfica.
+4. ⚙️ Para usar áudio real, prepare o [inemavox](https://github.com/linnoff88-dev/inemavox), o ambiente Python do Chatterbox e os arquivos dos modelos já baixados. Confira no seu ambiente qual interpretador inclui Chatterbox e Whisper. O modo real chama os dois processos localmente. Na máquina ARCKHÉ AI, acrescente a opção `--fila-gpu ~/projetos/wifi/scripts/fila-vaga` para respeitar a vez de cada tarefa da placa gráfica.
 
    ```bash
    python bancada.py teste cenas/lembrete.yaml --saida rodadas/real --real \

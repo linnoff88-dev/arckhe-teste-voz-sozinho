@@ -63,7 +63,7 @@ class MidiaSimulada:
 
 class Inemavox:
     def __init__(self, args):
-        self.raiz = args.inemavox.resolve(strict=True)
+        self.raiz = args.arckhevox.resolve(strict=True)
         self.python = args.python_vox.resolve(strict=True)
         self.modelo = args.whisper.resolve(strict=True)
         self.fila = args.fila_gpu.resolve(strict=True) if args.fila_gpu else None
@@ -235,7 +235,7 @@ def main():
     args = parser.parse_args()
     try:
         roteiro = carregar(args.roteiro)
-        if args.real and not all((args.inemavox, args.python_vox, args.whisper)):
+        if args.real and not all((args.arckhevox, args.python_vox, args.whisper)):
             raise ValueError("Modo real exige --inemavox, --python-vox e --whisper.")
         if args.agent_cmd is not None and (not args.agent_cmd or not args.real):
             raise ValueError("--agent-cmd exige um comando e o modo real.")
