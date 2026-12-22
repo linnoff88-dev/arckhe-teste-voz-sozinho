@@ -33,7 +33,7 @@ Uma bancada para quem cria bots de voz e precisa repetir uma conversa depois de 
 
 3. 🧠 Edite uma cópia de [cenas/lembrete.yaml](cenas/lembrete.yaml). Mantenha os IDs exclusivos e use datas como texto entre aspas. A data base da cena fica fixa para o resultado ser repetível. Para conferir outro agente, preencha o gabarito com o registro que esse agente produz de fato.
 
-4. ⚙️ Para usar áudio real, prepare o [inemavox](https://github.com/inematds/inemavox), o ambiente Python do Chatterbox e os arquivos dos modelos já baixados. Confira no seu ambiente qual interpretador inclui Chatterbox e Whisper. O modo real chama os dois processos localmente. Na máquina ARCKHÉ AI, acrescente a opção `--fila-gpu ~/projetos/wifi/scripts/fila-vaga` para respeitar a vez de cada tarefa da placa gráfica.
+4. ⚙️ Para usar áudio real, prepare o **inemavox**, o ambiente Python do Chatterbox e os arquivos dos modelos já baixados. Confira no seu ambiente qual interpretador inclui Chatterbox e Whisper. O modo real chama os dois processos localmente. Na máquina ARCKHÉ AI, acrescente a opção `--fila-gpu ~/projetos/wifi/scripts/fila-vaga` para respeitar a vez de cada tarefa da placa gráfica.
 
    ```bash
    python bancada.py teste cenas/lembrete.yaml --saida rodadas/real --real \
